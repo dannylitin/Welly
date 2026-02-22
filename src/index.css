@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-welly-blue: #4A90D9;
+  --color-welly-green: #6BBF8A;
+  --color-welly-orange: #F5A623;
+  --color-welly-pink: #F28B82;
+  --color-welly-purple: #B39DDB;
+  --color-welly-yellow: #FFD54F;
+  --color-welly-gray-50: #FAFAFA;
+  --color-welly-gray-100: #F5F5F5;
+  --color-welly-gray-200: #EEEEEE;
+  --color-welly-gray-300: #E0E0E0;
+  --color-welly-gray-400: #BDBDBD;
+  --color-welly-gray-500: #9E9E9E;
+  --color-welly-gray-600: #757575;
+  --color-welly-gray-700: #616161;
+  --color-welly-gray-800: #424242;
+
+  --font-sans: 'Inter', 'system-ui', '-apple-system', 'Segoe UI', sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #333;
+  overflow-x: hidden;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes highlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 217, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(74, 144, 217, 0.3); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s ease-in forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.2s ease-in forwards;
+}
+
+.animate-highlight {
+  animation: highlight-pulse 0.6s ease-in-out 3;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+.press-scale {
+  transition: transform 0.1s ease;
+}
+.press-scale:active {
+  transform: scale(0.96);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 2px;
+}
